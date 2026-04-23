@@ -7,6 +7,8 @@
   --accent: #c8553d;
   --accent-dark: #8f3f2e;
   --shadow: rgba(88, 45, 19, 0.18);
+  --game-board-width: min(100%, 420px);
+  --game-board-height: min(72dvh, 720px);
 }
 
 * {
@@ -49,7 +51,7 @@ body {
 
 .evolution-bar {
   flex: 0 0 auto;
-  margin: 0 auto 16px;
+  margin: 0 auto 12px;
   padding: 14px 16px;
   background: var(--panel);
   border: 1px solid var(--panel-border);
@@ -150,12 +152,15 @@ body {
   flex: 1 1 auto;
   min-height: 0;
   position: relative;
-  width: 100%;
+  width: var(--game-board-width);
+  height: var(--game-board-height);
   max-width: 100%;
+  max-height: 100%;
   margin: 0 auto;
   display: flex;
   align-items: stretch;
   justify-content: center;
+  align-self: center;
 }
 
 #game-canvas {
@@ -212,11 +217,72 @@ body {
 
 .help-text {
   flex: 0 0 auto;
-  margin-top: 14px;
+  margin-top: 10px;
   margin-bottom: 0;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   line-height: 1.4;
+  opacity: 0.72;
+}
+
+body.compact-mobile .hud {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+body.compact-mobile .score-card {
+  min-width: 0;
+  padding: 10px 10px;
+}
+
+body.compact-mobile .score-card strong {
+  font-size: 1.2rem;
+}
+
+body.compact-mobile .hud-button {
+  min-height: 42px;
+  padding: 10px 14px;
+}
+
+body.compact-mobile .evolution-bar {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 18px;
+}
+
+body.compact-mobile .evolution-header {
+  margin-bottom: 6px;
+}
+
+body.compact-mobile .evolution-note {
+  font-size: 0.74rem;
+}
+
+body.compact-mobile .evolution-track {
+  gap: 5px;
+  padding-bottom: 0;
+}
+
+body.compact-mobile .evolution-fruit {
+  width: 30px;
+  height: 30px;
+}
+
+body.compact-mobile .evolution-arrow {
+  font-size: 0.82rem;
+}
+
+body.short-mobile .evolution-header {
+  display: none;
+}
+
+body.short-mobile .evolution-bar {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+body.short-mobile .help-text {
+  display: none;
 }
 
 @media (max-width: 520px) {
@@ -227,42 +293,48 @@ body {
   .app-shell {
     width: 100%;
     max-width: 100%;
-    padding-inline: 12px;
+    padding:
+      max(10px, env(safe-area-inset-top))
+      10px
+      max(12px, env(safe-area-inset-bottom))
+      10px;
   }
 
   .hud {
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 10px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
   .score-card {
-    flex: 1 1 132px;
+    flex: 1 1 0;
     min-width: 0;
-    padding: 12px 10px;
+    padding: 10px 8px;
   }
 
   .score-card strong {
-    font-size: 1.35rem;
+    font-size: 1.1rem;
   }
 
   .hud-button {
-    flex: 1 1 100%;
+    flex: 0 0 auto;
+    min-width: 88px;
+    padding-inline: 14px;
   }
 
   .evolution-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
   }
 
   .evolution-bar {
-    padding: 10px 12px;
-    margin-bottom: 10px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
   }
 
   .evolution-track {
-    gap: 6px;
+    gap: 5px;
     scroll-snap-type: x proximity;
   }
 
@@ -271,44 +343,37 @@ body {
   }
 
   .evolution-fruit {
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
   }
 
   .evolution-arrow {
-    font-size: 0.92rem;
-  }
-
-  .game-frame {
-    width: 100%;
+    font-size: 0.8rem;
   }
 
   #game-canvas {
-    border-radius: 22px;
+    border-radius: 20px;
     border-width: 3px;
-    box-shadow: 0 18px 34px var(--shadow);
+    box-shadow: 0 14px 28px var(--shadow);
   }
 
   .overlay {
-    border-radius: 22px;
-    padding: 16px;
+    border-radius: 20px;
+    padding: 14px;
   }
 
   .panel {
     width: min(100%, 320px);
-    padding: 20px 18px;
+    padding: 18px 16px;
   }
 
   .help-text {
-    display: none;
+    margin-top: 8px;
+    font-size: 0.76rem;
   }
 }
 
 @media (max-width: 380px) {
-  .app-shell {
-    padding-inline: 10px;
-  }
-
   .score-card {
     padding: 10px 8px;
   }
@@ -323,11 +388,7 @@ body {
   }
 
   .evolution-fruit {
-    width: 32px;
-    height: 32px;
-  }
-
-  .help-text {
-    display: none;
+    width: 24px;
+    height: 24px;
   }
 }
