@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fruit Merge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hud">
+        <div class="score-card">
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="label">Best</span>
+          <strong id="high-score">0</strong>
+        </div>
+        <button id="pause-toggle" class="hud-button" type="button">Pause</button>
+      </section>
+
+      <section class="evolution-bar" aria-label="Fruit evolution chain">
+        <div class="evolution-header">
+          <span class="label">Evolution</span>
+          <span class="evolution-note">Cherry to Watermelon</span>
+        </div>
+        <div id="evolution-track" class="evolution-track"></div>
+      </section>
+
+      <section class="game-frame">
+        <canvas id="game-canvas" width="420" height="720"></canvas>
+
+        <div id="pause-overlay" class="overlay hidden" aria-hidden="true">
+          <div class="panel">
+            <h1>Paused</h1>
+            <p>Take a breath. Your fruit tower will wait here.</p>
+            <button id="resume-button" type="button">Resume</button>
+            <button id="restart-button" type="button">Restart</button>
+          </div>
+        </div>
+
+        <div id="game-over-overlay" class="overlay hidden" aria-hidden="true">
+          <div class="panel">
+            <h1>Game Over</h1>
+            <p id="game-over-score">Final score: 0</p>
+            <button id="restart-game-over" type="button">Play Again</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="help-text">
+        Move the mouse or drag to aim. Click or tap to drop fruit.
+      </p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

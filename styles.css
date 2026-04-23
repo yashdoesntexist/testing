@@ -1,0 +1,317 @@
+:root {
+  --bg-top: #fdf4dc;
+  --bg-bottom: #f7b267;
+  --panel: rgba(255, 252, 245, 0.92);
+  --panel-border: rgba(100, 54, 22, 0.18);
+  --text-main: #4b2e1f;
+  --accent: #c8553d;
+  --accent-dark: #8f3f2e;
+  --shadow: rgba(88, 45, 19, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.75), transparent 35%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text-main);
+}
+
+.app-shell {
+  width: min(100%, 540px);
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) 16px;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.evolution-bar {
+  margin: 0 auto 16px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 22px;
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.evolution-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.evolution-note {
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+
+.evolution-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.evolution-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.evolution-fruit {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 14px rgba(88, 45, 19, 0.14);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.evolution-fruit img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.evolution-arrow {
+  font-size: 1rem;
+  opacity: 0.55;
+}
+
+.score-card,
+.hud-button,
+.panel button {
+  border-radius: 18px;
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.score-card {
+  min-width: 112px;
+  padding: 12px 16px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.score-card strong {
+  font-size: 1.5rem;
+}
+
+.hud-button,
+.panel button {
+  min-height: 46px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-frame {
+  position: relative;
+  width: min(420px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+#game-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 28px;
+  border: 4px solid rgba(255, 250, 240, 0.8);
+  box-shadow: 0 24px 50px var(--shadow);
+  background:
+    linear-gradient(180deg, rgba(255, 248, 230, 0.95), rgba(251, 220, 167, 0.95));
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(64, 35, 24, 0.45);
+  border-radius: 28px;
+  backdrop-filter: blur(3px);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(100%, 280px);
+  padding: 24px;
+  text-align: center;
+  background: var(--panel);
+  border-radius: 24px;
+  box-shadow: 0 16px 36px rgba(46, 24, 14, 0.25);
+}
+
+.panel h1 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.panel p {
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.panel button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.help-text {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 520px) {
+  body {
+    display: block;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 12px;
+  }
+
+  .hud {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .score-card {
+    flex: 1 1 132px;
+    min-width: 0;
+    padding: 12px 10px;
+  }
+
+  .score-card strong {
+    font-size: 1.35rem;
+  }
+
+  .hud-button {
+    flex: 1 1 100%;
+  }
+
+  .evolution-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .evolution-bar {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .evolution-track {
+    gap: 6px;
+    scroll-snap-type: x proximity;
+  }
+
+  .evolution-item {
+    scroll-snap-align: start;
+  }
+
+  .evolution-fruit {
+    width: 36px;
+    height: 36px;
+  }
+
+  .evolution-arrow {
+    font-size: 0.92rem;
+  }
+
+  .game-frame {
+    width: 100%;
+  }
+
+  #game-canvas {
+    border-radius: 22px;
+    border-width: 3px;
+    box-shadow: 0 18px 34px var(--shadow);
+  }
+
+  .overlay {
+    border-radius: 22px;
+    padding: 16px;
+  }
+
+  .panel {
+    width: min(100%, 320px);
+    padding: 20px 18px;
+  }
+
+  .help-text {
+    margin-top: 12px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-shell {
+    padding-inline: 10px;
+  }
+
+  .score-card {
+    padding: 10px 8px;
+  }
+
+  .score-card strong {
+    font-size: 1.2rem;
+  }
+
+  .label,
+  .evolution-note {
+    font-size: 0.74rem;
+  }
+
+  .evolution-fruit {
+    width: 32px;
+    height: 32px;
+  }
+
+  .help-text {
+    font-size: 0.82rem;
+  }
+}
