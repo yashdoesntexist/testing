@@ -1,14 +1,12 @@
 :root {
-  --bg-top: #fdf4dc;
-  --bg-bottom: #f7b267;
-  --panel: rgba(255, 252, 245, 0.92);
-  --panel-border: rgba(100, 54, 22, 0.18);
-  --text-main: #4b2e1f;
-  --accent: #c8553d;
-  --accent-dark: #8f3f2e;
+  --bg-top: #f7e1b0;
+  --bg-bottom: #eb9160;
+  --panel: rgba(255, 249, 238, 0.92);
+  --panel-border: rgba(103, 53, 28, 0.16);
+  --text-main: #4a2a1b;
+  --accent: #cb5a36;
+  --accent-dark: #9d3f29;
   --shadow: rgba(88, 45, 19, 0.18);
-  --game-board-width: min(100%, 420px);
-  --game-board-height: min(72dvh, 720px);
 }
 
 * {
@@ -19,94 +17,26 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
   overflow: hidden;
   overscroll-behavior: none;
   font-family: "Trebuchet MS", "Avenir Next", sans-serif;
   background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.75), transparent 35%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55), transparent 32%),
     linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
   color: var(--text-main);
 }
 
 .app-shell {
-  width: min(100%, 540px);
+  width: min(100vw, 500px);
   height: 100vh;
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) 16px;
-}
-
-.hud {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.evolution-bar {
-  flex: 0 0 auto;
-  margin: 0 auto 12px;
-  padding: 14px 16px;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 22px;
-  box-shadow: 0 10px 20px var(--shadow);
-}
-
-.evolution-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.evolution-note {
-  font-size: 0.82rem;
-  opacity: 0.7;
-}
-
-.evolution-track {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-
-.evolution-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 0 0 auto;
-}
-
-.evolution-fruit {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 14px rgba(88, 45, 19, 0.14);
-  background: rgba(255, 255, 255, 0.75);
-}
-
-.evolution-fruit img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.evolution-arrow {
-  font-size: 1rem;
-  opacity: 0.55;
+  padding:
+    max(8px, env(safe-area-inset-top))
+    max(8px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
 }
 
 .score-card,
@@ -117,9 +47,55 @@ body {
   box-shadow: 0 10px 20px var(--shadow);
 }
 
+.game-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 250, 243, 0.74), rgba(255, 240, 222, 0.58));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 16px 30px rgba(89, 45, 20, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  flex: 0 0 auto;
+}
+
+.title-block h1,
+.kicker {
+  margin: 0;
+}
+
+.title-block h1 {
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.kicker {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.score-strip {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
 .score-card {
-  min-width: 112px;
-  padding: 12px 16px;
+  min-width: 74px;
+  padding: 8px 10px;
   background: var(--panel);
   text-align: center;
 }
@@ -133,13 +109,13 @@ body {
 }
 
 .score-card strong {
-  font-size: 1.5rem;
+  font-size: 1.05rem;
 }
 
 .hud-button,
 .panel button {
-  min-height: 46px;
-  padding: 12px 18px;
+  min-height: 40px;
+  padding: 10px 14px;
   font: inherit;
   font-weight: 700;
   color: white;
@@ -148,29 +124,101 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.game-frame {
+.pause-button {
+  min-width: 78px;
+}
+
+.evolution-bar {
+  flex: 0 0 auto;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.evolution-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.evolution-note {
+  font-size: 0.72rem;
+  opacity: 0.65;
+}
+
+.evolution-track {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.evolution-track::-webkit-scrollbar {
+  display: none;
+}
+
+.evolution-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.evolution-fruit {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 12px rgba(88, 45, 19, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.evolution-fruit img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.evolution-arrow {
+  font-size: 0.8rem;
+  opacity: 0.45;
+}
+
+.board-shell {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 8px 0 0;
+}
+
+.game-frame {
   position: relative;
-  width: var(--game-board-width);
-  height: var(--game-board-height);
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
-  margin: 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  align-self: center;
+  display: block;
 }
 
 #game-canvas {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: contain;
-  border-radius: 28px;
-  border: 4px solid rgba(255, 250, 240, 0.8);
-  box-shadow: 0 24px 50px var(--shadow);
+  border-radius: 24px;
+  border: 3px solid rgba(255, 250, 240, 0.85);
+  box-shadow: 0 20px 40px var(--shadow);
   background:
     linear-gradient(180deg, rgba(255, 248, 230, 0.95), rgba(251, 220, 167, 0.95));
   touch-action: none;
@@ -181,9 +229,9 @@ body {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 16px;
   background: rgba(64, 35, 24, 0.45);
-  border-radius: 28px;
+  border-radius: 24px;
   backdrop-filter: blur(3px);
 }
 
@@ -193,7 +241,7 @@ body {
 
 .panel {
   width: min(100%, 280px);
-  padding: 24px;
+  padding: 20px 18px;
   text-align: center;
   background: var(--panel);
   border-radius: 24px;
@@ -216,179 +264,91 @@ body {
 }
 
 .help-text {
-  flex: 0 0 auto;
-  margin-top: 10px;
-  margin-bottom: 0;
-  text-align: center;
-  font-size: 0.88rem;
-  line-height: 1.4;
-  opacity: 0.72;
-}
-
-body.compact-mobile .hud {
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-body.compact-mobile .score-card {
-  min-width: 0;
-  padding: 10px 10px;
-}
-
-body.compact-mobile .score-card strong {
-  font-size: 1.2rem;
-}
-
-body.compact-mobile .hud-button {
-  min-height: 42px;
-  padding: 10px 14px;
-}
-
-body.compact-mobile .evolution-bar {
-  margin-bottom: 8px;
-  padding: 8px 10px;
-  border-radius: 18px;
-}
-
-body.compact-mobile .evolution-header {
-  margin-bottom: 6px;
-}
-
-body.compact-mobile .evolution-note {
-  font-size: 0.74rem;
-}
-
-body.compact-mobile .evolution-track {
-  gap: 5px;
-  padding-bottom: 0;
-}
-
-body.compact-mobile .evolution-fruit {
-  width: 30px;
-  height: 30px;
-}
-
-body.compact-mobile .evolution-arrow {
-  font-size: 0.82rem;
-}
-
-body.short-mobile .evolution-header {
-  display: none;
-}
-
-body.short-mobile .evolution-bar {
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
-
-body.short-mobile .help-text {
   display: none;
 }
 
 @media (max-width: 520px) {
-  body {
-    place-items: stretch;
-  }
-
   .app-shell {
-    width: 100%;
-    max-width: 100%;
-    padding:
-      max(10px, env(safe-area-inset-top))
-      10px
-      max(12px, env(safe-area-inset-bottom))
-      10px;
+    width: 100vw;
+    max-width: 100vw;
   }
 
-  .hud {
-    flex-wrap: nowrap;
-    gap: 8px;
-    margin-bottom: 8px;
+  .game-shell {
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    backdrop-filter: none;
+    padding: 6px 4px;
+  }
+
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+
+  .title-block {
+    min-width: 0;
+  }
+
+  .title-block h1 {
+    font-size: 1rem;
+  }
+
+  .kicker {
+    font-size: 0.58rem;
+    margin-bottom: 2px;
   }
 
   .score-card {
-    flex: 1 1 0;
     min-width: 0;
-    padding: 10px 8px;
+    padding: 8px 6px;
   }
 
   .score-card strong {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
-  .hud-button {
-    flex: 0 0 auto;
-    min-width: 88px;
-    padding-inline: 14px;
+  .score-card .label {
+    font-size: 0.62rem;
   }
 
-  .evolution-header {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
+  .pause-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    min-width: 70px;
+    min-height: 38px;
+    padding: 8px 10px;
+  }
+
+  .evolution-meta {
+    display: none;
   }
 
   .evolution-bar {
-    padding: 8px 10px;
-    margin-bottom: 8px;
-  }
-
-  .evolution-track {
-    gap: 5px;
-    scroll-snap-type: x proximity;
-  }
-
-  .evolution-item {
-    scroll-snap-align: start;
-  }
-
-  .evolution-fruit {
-    width: 28px;
-    height: 28px;
-  }
-
-  .evolution-arrow {
-    font-size: 0.8rem;
-  }
-
-  #game-canvas {
-    border-radius: 20px;
-    border-width: 3px;
-    box-shadow: 0 14px 28px var(--shadow);
-  }
-
-  .overlay {
-    border-radius: 20px;
-    padding: 14px;
-  }
-
-  .panel {
-    width: min(100%, 320px);
-    padding: 18px 16px;
-  }
-
-  .help-text {
-    margin-top: 8px;
-    font-size: 0.76rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .score-card {
-    padding: 10px 8px;
-  }
-
-  .score-card strong {
-    font-size: 1.2rem;
-  }
-
-  .label,
-  .evolution-note {
-    font-size: 0.74rem;
+    margin-top: 6px;
+    padding: 7px 8px;
   }
 
   .evolution-fruit {
     width: 24px;
     height: 24px;
+  }
+
+  .evolution-arrow {
+    font-size: 0.76rem;
+  }
+
+  .board-shell {
+    padding-top: 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  .evolution-fruit {
+    width: 20px;
+    height: 20px;
   }
 }

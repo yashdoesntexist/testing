@@ -11,11 +11,8 @@ const restartButton = document.getElementById("restart-button");
 const restartGameOverButton = document.getElementById("restart-game-over");
 const gameOverScoreEl = document.getElementById("game-over-score");
 const evolutionTrack = document.getElementById("evolution-track");
-const appShell = document.querySelector(".app-shell");
-const hud = document.querySelector(".hud");
-const evolutionBar = document.querySelector(".evolution-bar");
+const boardShell = document.querySelector(".board-shell");
 const gameFrame = document.querySelector(".game-frame");
-const helpText = document.querySelector(".help-text");
 
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
@@ -57,40 +54,28 @@ let lastTimestamp = 0;
 let dangerTimer = 0;
 let fruitId = 0;
 let resizeFrame = 0;
+let boardResizeObserver = null;
 
 function randomSpawnLevel() {
   return Math.floor(Math.random() * 3);
 }
 
 function updateResponsiveLayout() {
-  const viewportWidth = window.innerWidth;
-  const viewportHeight = window.innerHeight;
-  const compactMobile = viewportWidth <= 520;
-  const shortMobile = compactMobile && viewportHeight <= 820;
-  document.body.classList.toggle("compact-mobile", compactMobile);
-  document.body.classList.toggle("short-mobile", shortMobile);
-
-  const shellStyles = getComputedStyle(appShell);
-  const verticalPadding =
-    parseFloat(shellStyles.paddingTop) + parseFloat(shellStyles.paddingBottom);
-  const hudHeight = hud.offsetHeight;
-  const evolutionHeight = evolutionBar.offsetHeight;
-  const helpHeight = shortMobile ? 0 : helpText.offsetHeight;
-  const reservedHeight = verticalPadding + hudHeight + evolutionHeight + helpHeight + 18;
-  const availableHeight = Math.max(220, viewportHeight - reservedHeight);
-  const availableWidth = Math.max(220, appShell.clientWidth);
+  const boardRect = boardShell.getBoundingClientRect();
+  const availableWidth = Math.max(220, boardRect.width);
+  const availableHeight = Math.max(280, boardRect.height);
   const aspectRatio = WIDTH / HEIGHT;
 
-  let boardHeight = Math.min(HEIGHT, availableHeight);
-  let boardWidth = boardHeight * aspectRatio;
+  let boardWidth = Math.min(availableWidth, availableHeight * aspectRatio);
+  let boardHeight = boardWidth / aspectRatio;
 
-  if (boardWidth > availableWidth) {
-    boardWidth = availableWidth;
-    boardHeight = boardWidth / aspectRatio;
+  if (boardHeight > availableHeight) {
+    boardHeight = availableHeight;
+    boardWidth = boardHeight * aspectRatio;
   }
 
-  appShell.style.setProperty("--game-board-width", `${boardWidth}px`);
-  appShell.style.setProperty("--game-board-height", `${boardHeight}px`);
+  gameFrame.style.width = `${Math.floor(boardWidth)}px`;
+  gameFrame.style.height = `${Math.floor(boardHeight)}px`;
 }
 
 function scheduleResponsiveLayout() {
@@ -550,4 +535,8 @@ updateScore();
 renderEvolutionBar();
 resetGame();
 scheduleResponsiveLayout();
+if (window.ResizeObserver) {
+  boardResizeObserver = new ResizeObserver(scheduleResponsiveLayout);
+  boardResizeObserver.observe(boardShell);
+}
 requestAnimationFrame(gameLoop);
